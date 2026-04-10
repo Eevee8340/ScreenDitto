@@ -1,0 +1,1 @@
+# ScreenDitto standalone package
