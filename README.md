@@ -1,38 +1,54 @@
-# ScreenDitto
+# 📱 ScreenDitto
 
-ScreenDitto is a wireless standalone client for Android screen mirroring and control. It utilizes `scrcpy` and a custom Android shell bridge to provide a seamless screen mirroring experience over TCP, featuring both video and audio forwarding.
+ScreenDitto is a high-performance, wireless mirroring client. It leverages a custom background bridge to run the industry-standard `scrcpy` server without requiring the native Android "Wireless Debugging" feature (ADB-over-Wi-Fi pairing) for ongoing sessions.
 
-## Features
+> [!IMPORTANT]
+> **Zero-ADB Persistence:** Once initialized via the setup script (over USB or temporary ADB), the background bridge remains active, allowing you to mirror and control your device wirelessly without keeping an ADB connection open on your PC.
 
-- **Wireless Mirroring:** Connect to your Android device over Wi-Fi.
-- **Low Latency Video:** Hardware and software H.264 decoding with zero-copy OpenGL rendering via PyQt6.
-- **Audio Forwarding:** Streams raw PCM audio directly from the device.
-- **Input Control:** Full support for touch, mouse, and keyboard event injection.
-- **Companion App:** Includes an Android app (`Oshaport`) to easily toggle incoming PC connections.
+---
 
-## Prerequisites
+## ✨ Key Features
 
-- **Python 3.10+**
-- **Android SDK (ADB)** installed and in your system PATH.
-- An Android device with **USB Debugging** or **Wireless Debugging** enabled.
+- 🚀 **One-Tap Wireless:** Connect instantly without pairing codes or LADB.
+- 📺 **Premium Video:** High-quality H.264 stream with Zero-Copy OpenGL rendering.
+- 🔊 **Live Audio:** Direct PCM audio streaming from your device.
+* 🖱️ **Full Control:** Seamless touch, mouse, and keyboard interaction.
 
-## Setup & Installation
+---
 
-The project includes a PowerShell setup script that automatically creates a Python virtual environment, installs dependencies, builds the Android bridge component, and pushes the necessary binaries to your device.
+## 🛠️ Prerequisites
 
-1. Connect your Android device via USB or ensure it is accessible via `adb` over Wi-Fi.
-2. Run the setup script:
+- **Windows PC** (Supports Hardware Acceleration via Intel QSV).
+- **Python 3.10+**.
+- **ADB** (Only required for the initial one-time setup).
+
+---
+
+## 📦 Installation
+
+Clone the repository to your local machine:
+
+```powershell
+git clone https://github.com/Eevee8340/ScreenDitto.git
+cd ScreenDitto
+```
+
+---
+
+## 🚀 Getting Started
+
+### 1. Initialization
+Connect your phone via USB (just once) and run the automated setup:
 
 ```powershell
 .\setup.ps1
 ```
 
-## Usage
-
-Once setup is complete, you can start the ScreenDitto client by providing your device's IP address:
+### 2. Wireless Launch
+Once the setup is done, you can disconnect the cable. Open the **ScreenDitto** app on your phone, click **"Enable PC Connections"**, and launch the client from your PC:
 
 ```powershell
-.\.venv\Scripts\python.exe main.py --ip <DEVICE_IP>
+.\.venv\Scripts\python.exe main.py --ip <YOUR_PHONE_IP>
 ```
 
-You can also use the companion app installed on your Android device to manage connection permissions.
+*Built with ❤️ for the Oshaport ecosystem.*
